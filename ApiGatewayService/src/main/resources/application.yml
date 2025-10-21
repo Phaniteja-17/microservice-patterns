@@ -1,0 +1,35 @@
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8760/eureka
+
+server:
+  port: 9098
+
+spring:
+  application:
+    name: api-gateway
+  main:
+    web-application-type: reactive
+
+  cloud:
+    gateway:
+      routes:
+        - id: ShoppingService
+          uri: lb://ShoppingService
+          predicates:
+            - Path=/api/shopping/**
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - 'http://localhost:3000'
+            allowedHeaders:
+              - 'Content-Type'
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE

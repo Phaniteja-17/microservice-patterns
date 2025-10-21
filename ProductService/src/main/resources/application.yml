@@ -1,0 +1,38 @@
+server:
+  port: 8556
+  
+spring:
+  application:
+    name: ProductService
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+      
+  datasource:
+    url: jdbc:mysql://localhost:3306/capstone?createDatabaseIfNotExist=true 
+    username: root
+    password: Myr00t
+    
+    
+eureka: 
+  instance:
+    instance-id: ${spring.application.name}:${random.value}
+  
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8760/eureka
+      
+    fetch-registry: true
+    register-with-eureka: true
+      
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+        - '*'
+      
+    
+  
+
